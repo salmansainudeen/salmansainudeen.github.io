@@ -1,12 +1,11 @@
 title: Salman Sainudeen
 tagline: SOC Analyst & Penetration Tester
 description: >-
-  Salman Sainudeen — junior SOC analyst and penetration tester from Kerala, India.
-  Home SOC lab with Wazuh, Active Directory attack and defence lab, PortSwigger web security labs and write-ups.
+  Salman Sainudeen, junior SOC analyst and penetration tester from Kerala, India.
+  Wazuh and Sysmon detection lab, SOC Python tools, PortSwigger web security labs and write-ups.
 url: https://salmansainudeen.github.io
 baseurl: ""
 lang: en
-theme: jekyll-theme-minimal
 
 author:
   name: Salman Sainudeen
@@ -18,9 +17,13 @@ social:
     - https://www.linkedin.com/in/salmansainudeen
     - https://github.com/salmansainudeen
 
-# Paste the code from Google Search Console here (HTML tag method), then push.
-# google_site_verification: ""
-
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - README.md
