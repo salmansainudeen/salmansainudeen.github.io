@@ -1,0 +1,163 @@
+---
+layout: default
+home: true
+title: Salman Sainudeen | SOC Analyst & Penetration Tester
+description: >-
+  Junior SOC analyst and penetration tester from Kerala, India. Wazuh and Sysmon detection lab, SOC Python tools,
+  PortSwigger web security labs and write-ups. Open to SOC L1 and VAPT roles in India or remote.
+---
+<div class="hero">
+  <p class="term-line"><span class="p">$</span> whoami</p>
+  <h1>Salman Sainudeen</h1>
+  <p class="role">SOC Analyst L1 &middot; Junior Penetration Tester (VAPT)</p>
+  <p class="lede">I'm a BCA graduate working towards my first security role. I finished an eight-month <strong>Advanced Penetration Testing diploma at eHackify</strong>, then a six-month internship there. Most of what I know came from building labs, breaking them, and writing down what went wrong.</p>
+  <div class="status"><span class="dot" aria-hidden="true"></span>Kerala, India &middot; open to SOC L1 and VAPT roles in India or remote &middot; can join from early January 2027</div>
+  <div class="actions">
+    <a class="btn primary" href="mailto:salmansainudeen@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/salmansainudeen">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/salmansainudeen">LinkedIn</a>
+    <a class="btn" href="{{ '/writeups.html' | relative_url }}">Write-ups</a>
+  </div>
+</div>
+
+<section id="credentials">
+  <div class="section-head"><h2>Certifications</h2><span class="cmd"><span class="p">$</span> cat certs.txt</span></div>
+  <div class="terminal">
+    <div class="terminal-bar"><i></i><i></i><i></i><span>certs.txt</span></div>
+    <div class="terminal-body">
+      <div class="row"><span class="ok">[+]</span><span>TryHackMe SOC Level 1</span><span class="when">Nov 2026</span></div>
+      <div class="row"><span class="ok">[+]</span><span>Advanced Penetration Tester (eAPT), eHackify, certified by examination</span><span class="when">Feb 2026</span></div>
+      <div class="row"><span class="ok">[+]</span><span>BCA, Mahatma Gandhi University</span><span class="when">2026</span></div>
+      <div class="row"><span class="wip">[~]</span><span>CompTIA Security+ (SY0-701), studying now, exam not yet taken</span><span class="when">in progress</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head"><h2>Projects</h2><span class="cmd"><span class="p">$</span> ls ~/projects</span></div>
+  <div class="grid">
+
+    <div class="card">
+      <span class="badge wip">custom rule testing in progress</span>
+      <h3>Detection lab: Wazuh, Sysmon, Sigma</h3>
+      <ul>
+        <li>Wazuh with a Windows agent and Sysmon (SwiftOnSecurity config). Traced an empty dashboard to a 5.5-hour endpoint clock skew and fixed it with time sync.</li>
+        <li>Triaged the 6 high-severity alerts out of about 4,000 ATT&amp;CK-mapped events and silenced a level-15 false positive with a narrow tuning rule.</li>
+        <li>Wrote 6 custom Wazuh rules with Sigma equivalents mapped to MITRE ATT&amp;CK.</li>
+      </ul>
+      <div class="tags"><span class="tag">Wazuh</span><span class="tag">Sysmon</span><span class="tag">Sigma</span><span class="tag">MITRE ATT&amp;CK</span></div>
+      <div class="links"><a href="https://github.com/salmansainudeen/detection-lab">repo &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <span class="badge done">write-up</span>
+      <h3>Home SOC lab: Wazuh on Docker</h3>
+      <p>Wazuh (manager, indexer, dashboard) on the official single-node Docker compose on an Arch VM. The dashboard returned 500 because the disk hit 100% and the indexer's health check failed. Found it in <code>docker compose logs wazuh.indexer</code> and learned how OpenSearch disk watermarks (85 / 90 / 95%) quietly break a cluster. First detection: failed Windows logons (4625) from a Windows agent.</p>
+      <div class="tags"><span class="tag">Wazuh</span><span class="tag">Docker</span><span class="tag">Event 4625</span></div>
+      <div class="links"><a href="{{ '/first-detection-4625.html' | relative_url }}">read the write-up &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <h3>SOC Python tools</h3>
+      <ul>
+        <li><strong>brute_force_hunter.py</strong> parses Linux auth.log and flags SSH brute force, password spray and success-after-failure logins.</li>
+        <li><strong>ioc_checker.py</strong> checks IPs, domains and hashes against AbuseIPDB and VirusTotal and writes a ticket-ready CSV.</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">auth.log</span><span class="tag">AbuseIPDB</span><span class="tag">VirusTotal</span></div>
+      <div class="links"><a href="https://github.com/salmansainudeen/brute-force-hunter">brute-force-hunter &rarr;</a><a href="https://github.com/salmansainudeen/ioc-checker">ioc-checker &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <h3>Router recon: TP-Link TL-WR840N</h3>
+      <p>Fingerprinted a router I own on an isolated lab network, matched its firmware to known CVEs with a Python script, and reverse-engineered its login crypto (RSA-512 + AES-128-CBC, unsalted MD5 proof).</p>
+      <div class="tags"><span class="tag">Recon</span><span class="tag">IoT</span><span class="tag">Crypto</span><span class="tag">Python</span></div>
+      <div class="links"><a href="https://github.com/salmansainudeen/wr840n-recon">repo &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <span class="badge done">write-up</span>
+      <h3>Guardrailed AI recon agent</h3>
+      <p>An AI reconnaissance agent that can run security tools but <strong>can't go out of scope or run anything destructive</strong>. The policy is enforced outside the model: allowlist, scope file, command validation and an audit log. The interesting part is the layer that resists prompt injection.</p>
+      <div class="tags"><span class="tag">AI agents</span><span class="tag">Prompt injection</span><span class="tag">Bash</span></div>
+      <div class="links"><a href="{{ '/recon-agent.html' | relative_url }}">read the write-up &rarr;</a><a href="https://github.com/salmansainudeen/recon-agent-lab">repo &rarr;</a></div>
+    </div>
+
+    <div class="card">
+      <span class="badge train">eHackify training lab</span>
+      <h3>Active Directory attack &amp; defence</h3>
+      <p>In eHackify's Windows Server AD lab: Kerberoasting, AS-REP Roasting, DCSync and BloodHound attack-path mapping. Detected Kerberoasting and AS-REP Roasting in Windows Event Logs (4769, 4768) and documented the hardening that prevents each.</p>
+      <div class="tags"><span class="tag">Active Directory</span><span class="tag">Kerberos</span><span class="tag">BloodHound</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Web security</h3>
+      <p>PortSwigger Web Security Academy labs across SQL injection, XSS, CSRF and SSRF. Write-ups go up as they're published.</p>
+      <div class="tags"><span class="tag">Burp Suite</span><span class="tag">OWASP Top 10</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head"><h2>Experience</h2><span class="cmd"><span class="p">$</span> history</span></div>
+  <ul class="timeline">
+    <li>
+      <h3>Cyber Security Intern, eHackify Cybersecurity Research &amp; Training</h3>
+      <div class="meta">Kochi &middot; Mar 2026 to Aug 2026</div>
+      <ul>
+        <li>Triaged and escalated alerts across Wazuh, Splunk and ELK Stack in SOC exercises, documenting every investigation.</li>
+        <li>Tested web applications and networks with Burp Suite, Nmap and Nessus against the OWASP Top 10, and wrote VAPT reports with CVSS ratings and remediation.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Cyber Security Trainee, eHackify Cybersecurity Research &amp; Training</h3>
+      <div class="meta">Kochi &middot; Jul 2025 to Feb 2026</div>
+      <ul>
+        <li>Completed the 8-month Advanced Penetration Testing (eAPT) programme, certified by examination: web, network, API and mobile VAPT, Active Directory attack chains, SOC fundamentals.</li>
+        <li>Simulated SSH/RDP brute force, ARP spoofing and SMB enumeration in a SOC lab and tuned Suricata rules to detect them.</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section id="toolbox">
+  <div class="section-head"><h2>Toolbox</h2><span class="cmd"><span class="p">$</span> which</span></div>
+  <dl class="kv">
+    <dt>SOC &amp; detection</dt><dd>Wazuh, Splunk, ELK Stack, Sysmon, Windows Event Logs, Suricata, MITRE ATT&amp;CK</dd>
+    <dt>Offensive</dt><dd>Burp Suite, OWASP ZAP, SQLmap, Nmap, Nessus, Metasploit, BloodHound</dd>
+    <dt>Systems &amp; code</dt><dd>Linux (daily use), Windows Server / AD, Wireshark, Python, Bash</dd>
+  </dl>
+</section>
+
+<section id="writeups">
+  <div class="section-head"><h2>Latest write-ups</h2><span class="cmd"><span class="p">$</span> tail writeups.log</span></div>
+  <ul class="list">
+    <li>
+      <span class="date">2026-11-05 &middot; SOC / detection</span><br>
+      <a href="{{ '/first-detection-4625.html' | relative_url }}">My first detection: catching failed Windows logons (4625) in Wazuh</a>
+      <p>Failed logons triggered on purpose, the 4625 event read field by field, and how a real RDP brute force would look different.</p>
+    </li>
+    <li>
+      <span class="date">AI + offensive security</span><br>
+      <a href="{{ '/recon-agent.html' | relative_url }}">Building a guardrailed AI recon agent</a>
+      <p>Policy enforced outside the model, prompt-injection resistance, and the test cases.</p>
+    </li>
+  </ul>
+  <p class="mono" style="margin-top:14px;font-size:14px"><a href="{{ '/writeups.html' | relative_url }}">all write-ups &rarr;</a></p>
+</section>
+
+<section id="learning">
+  <div class="section-head"><h2>Learning now</h2><span class="cmd"><span class="p">$</span> ps aux | grep study</span></div>
+  <p class="muted" style="margin:0">CompTIA Security+ &middot; PortSwigger Web Security Academy &middot; LetsDefend SOC Analyst path &middot; OverTheWire Bandit &middot; picoCTF. Next goals: eJPT, then OSCP.</p>
+</section>
+
+<section id="contact">
+  <div class="section-head"><h2>Contact</h2><span class="cmd"><span class="p">$</span> ./contact.sh</span></div>
+  <div class="contact-box">
+    <p>Hiring for a SOC L1 or junior VAPT role? I'd like to hear from you.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:salmansainudeen@gmail.com">salmansainudeen@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/salmansainudeen">LinkedIn</a>
+    </div>
+  </div>
+</section>
